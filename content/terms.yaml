@@ -151,6 +151,17 @@
   body:
     en: One record of a [[model|model]], belonging to one [[tenant|tenant]]. Physically it is always one row in `entry_data` holding the complete [[payload|payload]], plus, if the model has filterable fields with slots, one mirrored row on each [[extension-page|extension page]] those slots live on.
     id: Satu record dari sebuah [[model|model]], milik satu [[tenant|tenant]]. Secara fisik ia selalu berupa satu baris di `entry_data` yang menyimpan [[payload|payload]] lengkap, ditambah, bila model itu punya field filterable yang sudah punya slot, satu baris salinan di setiap [[extension-page|extension page]] tempat slot-slot itu berada.
+- slug: entry-id-subquery
+  term: Entry id subquery
+  seeAlso:
+    - filter-tree
+    - schema-version
+  short:
+    en: SQL that selects the ids of the entries a filter matches, so your own query can use it to filter its rows by StarDust fields.
+    id: SQL yang memilih id entry yang cocok dengan sebuah filter, sehingga query Anda sendiri bisa memakainya untuk menyaring barisnya berdasarkan field StarDust.
+  body:
+    en: SQL that selects the ids of the [[entry|entries]] a filter matches, for your own query to place inside its `WHERE ... IN (...)`. It lets an application that keeps its own table of entry ids, such as a `products` table pointing at StarDust entries, filter its rows by StarDust fields while its own query decides the order and how many rows come back. The filter is checked like any other, so a filter on a field that is not [[indexed|indexed]] is rejected before any SQL is built. The fragment carries the [[schema-version|schema version]] it was built at and matches nothing once the registry changes, so you compile a fresh one for each query. It always reads the built-in slots, never a custom [[search-driver|search driver]].
+    id: SQL yang memilih id dari [[entry|entry]] yang cocok dengan sebuah filter, untuk Anda taruh di dalam `WHERE ... IN (...)` pada query Anda sendiri. Dengan ini, aplikasi yang menyimpan tabel id entry sendiri, misalnya tabel `products` yang menunjuk ke entry StarDust, bisa menyaring barisnya berdasarkan field StarDust, sementara query-nya sendiri yang menentukan urutan dan berapa banyak baris yang dikembalikan. Filternya diperiksa seperti filter lain, sehingga filter pada field yang belum [[indexed|terindeks]] ditolak sebelum SQL apa pun dibuat. Fragmen ini membawa [[schema-version|schema version]] saat ia dibuat dan tidak cocok dengan apa pun begitu registry berubah, jadi Anda perlu mengompilasi yang baru untuk setiap query. Fragmen ini selalu membaca slot bawaan, tidak pernah [[search-driver|search driver]] kustom.
 - slug: exhaustion-fallback
   term: Exhaustion fallback
   seeAlso:
@@ -461,6 +472,16 @@
   body:
     en: "The authoritative copy of your data: in StarDust, always the JSON [[payload|payload]] in `entry_data`, never the indexed [[slot|slots]]. The slots are a queryable mirror that the engine is free to rebuild, null out, or relocate at any time. This ordering is what makes every other guarantee here safe: a coercion that fails, a backfill that has not run, and a slot being reclaimed all affect what is *queryable*, never what is *stored*."
     id: "Salinan otoritatif dari data Anda: di StarDust, selalu berupa [[payload|payload]] JSON di `entry_data`, tidak pernah [[slot|slot]] terindeks. Slot adalah cermin yang bisa di-query, yang bebas dibangun ulang, dikosongkan, atau dipindahkan engine kapan saja. Urutan inilah yang membuat setiap jaminan lain di sini aman: koersi yang gagal, backfill yang belum berjalan, dan slot yang sedang direklamasi semuanya hanya memengaruhi apa yang *bisa di-query*, tidak pernah apa yang *tersimpan*."
+- slug: table-prefix
+  term: Table prefix
+  seeAlso:
+    - schema-registry
+  short:
+    en: Text placed in front of the name of every table StarDust creates, so that StarDust can share a database with other applications.
+    id: Teks yang diletakkan di depan nama setiap tabel yang dibuat StarDust, sehingga StarDust bisa berbagi database dengan aplikasi lain.
+  body:
+    en: Text placed in front of the name of every table StarDust creates, so that `entry_data` becomes `sd_entry_data` under the prefix `sd_`. It lets StarDust share one database with other applications, or with a second installation, without their table names colliding. You set it with `tablePrefix` in `Config` (or `STARDUST_TABLE_PREFIX` on the command line) before the first bootstrap, and it also qualifies the advisory lock names and the daemons' pid and shutdown files. With no prefix the tables keep their bare names.
+    id: Teks yang diletakkan di depan nama setiap tabel yang dibuat StarDust, sehingga `entry_data` menjadi `sd_entry_data` dengan prefix `sd_`. Dengan ini StarDust bisa berbagi satu database dengan aplikasi lain, atau dengan instalasi kedua, tanpa bentrok nama tabel. Anda mengaturnya lewat `tablePrefix` di `Config` (atau `STARDUST_TABLE_PREFIX` di command line) sebelum bootstrap pertama, dan prefix itu juga dipakai pada nama advisory lock serta file pid dan file shutdown milik daemon. Tanpa prefix, tabel memakai nama aslinya.
 - slug: tenant
   term: Tenant
   seeAlso:
