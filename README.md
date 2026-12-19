@@ -1,6 +1,6 @@
 # StarDustGlossary
 
-The canonical source of the StarDust glossary, meaning the 44 terms and the "How the pieces fit" narrative that StarDustDocs and StarDustWebsite both show. This repo holds the content plus a small compiler; the two sites never hand-author glossary knowledge themselves, only the presentation around it.
+The canonical source of the StarDust glossary, meaning the 46 terms and the "How the pieces fit" narrative that StarDustDocs and StarDustWebsite both show. This repo holds the content plus a small compiler; the two sites never hand-author glossary knowledge themselves, only the presentation around it.
 
 ## Why this exists
 
